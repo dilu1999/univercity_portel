@@ -1,67 +1,114 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Briefcase, Building2, GraduationCap, ShieldCheck } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/src/shared/components";
 
-export default function Home() {
+const PORTALS = [
+  {
+    title: "Platform Admin Portal",
+    href: "/admin",
+    description:
+      "Verify universities, manage RBAC users, subscription plans, payments, analytics, and audit logs.",
+    icon: ShieldCheck,
+    badge: "8 Modules",
+  },
+  {
+    title: "University Portal",
+    href: "/university",
+    description:
+      "Manage faculties, departments, degree programmes, students, bulk imports, verification, and subscriptions.",
+    icon: Building2,
+    badge: "11 Modules",
+  },
+  {
+    title: "Student Portal",
+    href: "/student",
+    description:
+      "Build your academic profile, skills, experience, certifications, private documents, and consent preferences.",
+    icon: GraduationCap,
+    badge: "10 Modules",
+  },
+  {
+    title: "Company HR Portal",
+    href: "/company",
+    description:
+      "Publish vacancies, search consent-verified candidates, shortlist talent, manage pipeline, and schedule interviews.",
+    icon: Briefcase,
+    badge: "8 Modules",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="min-h-screen bg-background">
+      <header className="border-b border-border bg-card">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
+              UTC
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-foreground">
+                University Talent Connect
+              </p>
+              <p className="text-[11px] text-muted-foreground">
+                Enterprise Entity-Based Frontend
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/login"
+            className="inline-flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Role Switcher Sign In
+          </Link>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="mb-10 max-w-2xl space-y-3">
+          <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+            18 Entity Modules • 16 Feature Workflows • 4 Role Portals
+          </span>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Consent-First Campus Talent Platform
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Explore the modular Next.js App Router frontend architecture for
+            University Talent Connect. All portals run against cleanly separated
+            mock data until the FastAPI & PostgreSQL backend is connected.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          {PORTALS.map((portal) => {
+            const Icon = portal.icon;
+            return (
+              <Link key={portal.href} href={portal.href} className="group block">
+                <Card className="h-full transition-all group-hover:border-primary/40 group-hover:shadow-md">
+                  <CardHeader className="flex flex-row items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <CardTitle>{portal.title}</CardTitle>
+                    </div>
+                    <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                      {portal.badge}
+                    </span>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-sm text-muted-foreground">
+                      {portal.description}
+                    </p>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+                      Open Portal
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
+            );
+          })}
         </div>
       </main>
     </div>
