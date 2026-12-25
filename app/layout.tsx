@@ -1,22 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { QueryProvider } from "@/src/shared/lib/query-provider";
+import { GdprConsentProvider } from "@/src/shared/components/privacy/gdpr-consent";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "UTC — University Talent Connect",
   description:
-    "Enterprise SaaS platform connecting universities, students, and employers with consent-first talent discovery.",
+    "GDPR-ready enterprise platform connecting universities, students, and employers with explicit consent controls.",
 };
 
 export default function RootLayout({
@@ -25,12 +15,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full bg-background text-foreground flex flex-col">
-        <QueryProvider>{children}</QueryProvider>
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-full bg-background text-foreground flex flex-col font-sans">
+        <QueryProvider>
+          <GdprConsentProvider>{children}</GdprConsentProvider>
+        </QueryProvider>
       </body>
     </html>
   );

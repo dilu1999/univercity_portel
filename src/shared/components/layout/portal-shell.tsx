@@ -20,6 +20,7 @@ import {
   FolderLock,
   GitBranch,
   GraduationCap,
+  HelpCircle,
   Landmark,
   LayoutDashboard,
   Lock,
@@ -45,7 +46,10 @@ import {
   type NavItem,
 } from "@/src/shared/lib";
 import type { PortalType } from "@/src/shared/types";
-import { Avatar, Button } from "@/src/shared/components/ui";
+import {
+  PrivacyChoicesIcon,
+  useGdprConsent,
+} from "@/src/shared/components/privacy/gdpr-consent";
 
 const ICON_MAP: Record<NavItem["icon"], React.ComponentType<{ className?: string }>> = {
   "layout-dashboard": LayoutDashboard,
@@ -93,6 +97,8 @@ export function PortalShell({
 }) {
   const pathname = usePathname();
   const config = PORTAL_NAVIGATION[portal];
+  const [navSearch, setNavSearch] = React.useState("");
+  const { openPreferences, preferences } = useGdprConsent();
   const {
     user,
     sidebarCollapsed,
@@ -108,41 +114,65 @@ export function PortalShell({
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
+  const filteredItems = navSearch.trim()
+    ? config.items.filter((item) =>
+        item.label.toLowerCase().includes(navSearch.toLowerCase().trim()),
+      )
+    : config.items;
+
   const SidebarContent = (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col bg-sidebar">
       <div
         className={cn(
-          "flex h-16 items-center border-b border-sidebar-border px-4",
-          sidebarCollapsed ? "justify-center px-2" : "justify-between",
+          "flex h-12 shrink-0 items-center border-b border-sidebar-border",
+          sidebarCollapsed ? "justify-center px-2" : "justify-between px-3.5",
         )}
       >
-        <Link href="/" className="flex items-center gap-2.5 overflow-hidden">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground shadow-xs">
-            UTC
+        <Link href="/" className="flex items-center gap-2 overflow-hidden">
+          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-primary text-[10px] font-bold tracking-tight text-primary-foreground">
+            U
           </div>
           {!sidebarCollapsed && (
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-foreground">
-                {config.title}
-              </p>
-              <p className="truncate text-[11px] text-muted-foreground">
-                {config.subtitle}
-              </p>
-            </div>
+            <span className="truncate text-[13px] font-semibold text-foreground">
+              {config.title}
+            </span>
           )}
         </Link>
         <button
           type="button"
           onClick={() => setMobileSidebarOpen(false)}
-          className="rounded-md p-1 text-muted-foreground hover:bg-muted lg:hidden"
+          className="rounded p-1 text-muted-foreground hover:bg-muted lg:hidden"
           aria-label="Close navigation menu"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-2.5 py-3">
-        {config.items.map((item) => {
+      {!sidebarCollapsed ? (
+        <div className="px-3 pt-3 pb-1.5">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="text"
+              value={navSearch}
+              onChange={(e) => setNavSearch(e.target.value)}
+              placeholder="Quick search..."
+              className="h-8 w-full rounded-md border border-border bg-card pl-8 pr-8 text-[12px] text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring/30"
+            />
+            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-border px-1 text-[10px] text-muted-foreground">
+              ⌘K
+            </span>
+          </div>
+        </div>
+      ) : null}
+
+      <nav className="flex-1 space-y-0.5 overflow-y-auto px-2 py-2">
+        {!sidebarCollapsed ? (
+          <p className="px-2 pb-1 pt-1 text-[11px] font-medium text-muted-foreground">
+            {config.subtitle}
+          </p>
+        ) : null}
+        {filteredItems.map((item) => {
           const Icon = ICON_MAP[item.icon];
           const active = isActive(item.href);
           return (
@@ -152,11 +182,11 @@ export function PortalShell({
               onClick={() => setMobileSidebarOpen(false)}
               title={sidebarCollapsed ? item.label : undefined}
               className={cn(
-                "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
-                sidebarCollapsed && "justify-center px-2",
+                "flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] transition-colors",
+                sidebarCollapsed && "justify-center px-1.5 py-2",
                 active
-                  ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                  : "text-sidebar-foreground hover:bg-muted hover:text-foreground",
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -168,12 +198,13 @@ export function PortalShell({
         })}
       </nav>
 
-      <div className="border-t border-sidebar-border p-3">
+      <div className="border-t border-sidebar-border p-2">
         <button
           type="button"
           onClick={toggleSidebar}
+          title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           className={cn(
-            "hidden w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:flex",
+            "hidden w-full items-center gap-2 rounded-md px-2 py-1.5 text-[12px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:flex",
             sidebarCollapsed && "justify-center",
           )}
         >
@@ -181,8 +212,8 @@ export function PortalShell({
             <ChevronRight className="h-4 w-4" />
           ) : (
             <>
-              <ChevronLeft className="h-4 w-4" />
-              <span>Collapse sidebar</span>
+              <ChevronLeft className="h-3.5 w-3.5" />
+              <span>Collapse</span>
             </>
           )}
         </button>
@@ -195,8 +226,8 @@ export function PortalShell({
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden shrink-0 border-r border-sidebar-border bg-sidebar transition-all duration-200 lg:block",
-          sidebarCollapsed ? "w-[68px]" : "w-60",
+          "hidden shrink-0 border-r border-sidebar-border bg-sidebar transition-all duration-150 lg:block",
+          sidebarCollapsed ? "w-[52px]" : "w-[236px]",
         )}
       >
         <div className="sticky top-0 h-screen">{SidebarContent}</div>
@@ -206,37 +237,37 @@ export function PortalShell({
       {mobileSidebarOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/40"
+            className="fixed inset-0 bg-black/25"
             onClick={() => setMobileSidebarOpen(false)}
           />
-          <aside className="relative z-10 h-full w-64 border-r border-sidebar-border bg-sidebar shadow-xl">
+          <aside className="relative z-10 h-full w-60 border-r border-sidebar-border bg-sidebar">
             {SidebarContent}
           </aside>
         </div>
       ) : null}
 
-      {/* Main Content Area */}
+      {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-card/95 px-4 backdrop-blur sm:px-6">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(true)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground hover:bg-muted lg:hidden"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-muted lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <div className="hidden items-center gap-1 rounded-lg border border-border bg-muted/40 p-1 md:flex">
+            <div className="hidden items-center gap-1 md:flex">
               {PORTAL_SWITCH_LINKS.map((item) => (
                 <Link
                   key={item.portal}
                   href={item.href}
                   className={cn(
-                    "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                    "rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors",
                     portal === item.portal
-                      ? "bg-card text-primary shadow-xs"
-                      : "text-muted-foreground hover:text-foreground",
+                      ? "bg-muted text-foreground"
+                      : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
                   )}
                 >
                   {item.label}
@@ -245,32 +276,153 @@ export function PortalShell({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <Button
-              variant="ghost"
-              size="icon"
+          <div className="flex items-center gap-3 text-[12px] text-muted-foreground">
+            <Link
+              href="/privacy"
+              className="hidden items-center gap-1 hover:text-foreground sm:inline-flex"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+              GDPR Center
+            </Link>
+            <Link
+              href="/privacy"
+              className="hidden items-center gap-1 hover:text-foreground md:inline-flex"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+              Support
+            </Link>
+            <button
+              type="button"
               onClick={() => setNotificationDrawerOpen(!notificationDrawerOpen)}
               aria-label="Notifications"
-              className="relative"
+              className="relative rounded-md p-1.5 hover:bg-muted hover:text-foreground"
             >
               <Bell className="h-4 w-4" />
-              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-primary" />
-            </Button>
-            <div className="hidden text-right sm:block">
-              <p className="text-xs font-semibold text-foreground">
-                {user?.fullName ?? "Guest User"}
-              </p>
-              <p className="text-[11px] text-muted-foreground">
-                {user ? ROLE_LABELS[user.role] : "Signed Out"}
-              </p>
-            </div>
-            <Avatar name={user?.fullName ?? "UTC User"} className="h-8 w-8" />
+              <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-primary" />
+            </button>
+            <Link
+              href="/login"
+              title={`${user?.fullName ?? "Guest"} (${user ? ROLE_LABELS[user.role] : "Signed Out"})`}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-muted/50 text-foreground hover:bg-muted"
+            >
+              <User className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6">
-          <div className="mx-auto max-w-[1400px]">{children}</div>
-        </main>
+        {/* Content + Right Contextual Rail (Cloudflare-style) */}
+        <div className="flex flex-1">
+          <main className="min-w-0 flex-1 px-5 py-6 sm:px-8">
+            <div className="mx-auto max-w-[1160px]">{children}</div>
+          </main>
+
+          <aside className="hidden w-[256px] shrink-0 border-l border-border bg-card px-5 py-6 xl:block">
+            <div className="space-y-6 text-[12px]">
+              <section className="space-y-2.5">
+                <h2 className="text-[13px] font-semibold text-foreground">
+                  GDPR & Privacy Status
+                </h2>
+                <div className="space-y-2 rounded-md border border-border p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">Consent Mode</span>
+                    <span className="font-medium text-foreground">Opt-in</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">Tenant Isolation</span>
+                    <span className="font-medium text-foreground">Active</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">Analytics</span>
+                    <span className="font-medium text-foreground">
+                      {preferences.analytics ? "Enabled" : "Off"}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={openPreferences}
+                    className="mt-1 w-full rounded-md border border-border bg-card px-2.5 py-1.5 text-[12px] font-medium text-foreground transition-colors hover:bg-muted"
+                  >
+                    Manage Cookie Preferences
+                  </button>
+                </div>
+              </section>
+
+              <section className="space-y-2 border-t border-border pt-5">
+                <h2 className="text-[13px] font-semibold text-foreground">
+                  Data Subject Rights
+                </h2>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li>
+                    <Link href="/privacy" className="hover:text-primary hover:underline">
+                      Right of Access (Art. 15)
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/privacy" className="hover:text-primary hover:underline">
+                      Right to Erasure (Art. 17)
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/privacy" className="hover:text-primary hover:underline">
+                      Data Portability (Art. 20)
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/student/privacy" className="hover:text-primary hover:underline">
+                      Student Consent Controls
+                    </Link>
+                  </li>
+                </ul>
+              </section>
+
+              <section className="space-y-2 border-t border-border pt-5">
+                <h2 className="text-[13px] font-semibold text-foreground">
+                  Compliance Updates
+                </h2>
+                <div className="space-y-3 text-muted-foreground">
+                  <div>
+                    <p className="text-foreground">Explicit consent schema v2.1</p>
+                    <p className="text-[11px]">Dec 20, 2026</p>
+                  </div>
+                  <div>
+                    <p className="text-foreground">Audit logging enabled for verifications</p>
+                    <p className="text-[11px]">Dec 12, 2026</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </aside>
+        </div>
+
+        {/* Minimal Footer (matches Cloudflare reference screenshots) */}
+        <footer className="border-t border-border bg-card px-4 py-3 text-[11px] text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href="/privacy" className="hover:text-foreground">
+              Support
+            </Link>
+            <Link href="/admin/audit-logs" className="hover:text-foreground">
+              Audit Status
+            </Link>
+            <Link href="/privacy" className="hover:text-foreground">
+              Terms of Use
+            </Link>
+            <Link href="/privacy" className="hover:text-foreground">
+              Report Security Issues
+            </Link>
+            <Link href="/privacy" className="hover:text-foreground">
+              Privacy Policy
+            </Link>
+            <button
+              type="button"
+              onClick={openPreferences}
+              className="inline-flex items-center gap-1.5 hover:text-foreground"
+            >
+              <PrivacyChoicesIcon className="h-3.5 w-7" />
+              Cookie Preferences
+            </button>
+            <span>© 2026 University Talent Connect</span>
+          </div>
+        </footer>
       </div>
     </div>
   );
