@@ -6,6 +6,7 @@ import { studentApi } from "../services/student-api";
 import type {
   CreateStudentInput,
   StudentVerificationStatus,
+  UpdateStudentInput,
 } from "../types/student.types";
 
 export const studentKeys = {
@@ -28,6 +29,17 @@ export function useCreateStudent() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: CreateStudentInput) => studentApi.create(input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: studentKeys.all });
+    },
+  });
+}
+
+export function useUpdateStudent() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: UUID; input: UpdateStudentInput }) =>
+      studentApi.update(id, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: studentKeys.all });
     },

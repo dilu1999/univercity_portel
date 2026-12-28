@@ -40,3 +40,12 @@ export interface CreateStudentInput {
   graduationYear: number;
   skills?: string[];
 }
+
+export interface UpdateStudentInput {
+  fullName?: string;
+  email?: string;
+  gpa?: number;
+  graduationYear?: number;
+  skills?: string[];
+  careerPreferences?: CareerPreferences;
+}

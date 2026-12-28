@@ -7,9 +7,33 @@ import type {
   CreateStudentInput,
   Student,
   StudentVerificationStatus,
+  UpdateStudentInput,
 } from "../types/student.types";
 
-let localStudents = [...mockStudents];
+const STUDENTS_STORAGE_KEY = "utc_mock_students_v1";
+
+function loadLocalStudents(): Student[] {
+  if (typeof window === "undefined") return [...mockStudents];
+  try {
+    const raw = window.localStorage.getItem(STUDENTS_STORAGE_KEY);
+    if (!raw) return [...mockStudents];
+    const parsed = JSON.parse(raw) as Student[];
+    return Array.isArray(parsed) && parsed.length > 0
+      ? parsed
+      : [...mockStudents];
+  } catch {
+    return [...mockStudents];
+  }
+}
+
+function saveLocalStudents(items: Student[]) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STUDENTS_STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // Ignore storage quota errors in restricted contexts.
+  }
+}
 
 export const studentApi = {
   async list(
@@ -20,9 +44,10 @@ export const studentApi = {
         params: params as Record<string, string | number | undefined>,
       });
     }
+    const items = loadLocalStudents();
     const q = params.search?.toLowerCase().trim() ?? "";
     const skillQ = params.skill?.toLowerCase().trim() ?? "";
-    const filtered = localStudents.filter((s) => {
+    const filtered = items.filter((s) => {
       const matchesSearch =
         !q ||
         s.fullName.toLowerCase().includes(q) ||
@@ -53,13 +78,14 @@ export const studentApi = {
     if (!APP_CONFIG.useMockData) {
       return apiClient.get<Student>(`/students/${id}`);
     }
-    return localStudents.find((s) => s.id === id) ?? null;
+    return loadLocalStudents().find((s) => s.id === id) ?? null;
   },
 
   async create(input: CreateStudentInput): Promise<Student> {
     if (!APP_CONFIG.useMockData) {
       return apiClient.post<Student>("/students", input);
     }
+    const items = loadLocalStudents();
     const now = new Date().toISOString();
     const record: Student = {
       id: generateMockId("stu"),
@@ -76,8 +102,33 @@ export const studentApi = {
       createdAt: now,
       updatedAt: now,
     };
-    localStudents = [record, ...localStudents];
+    saveLocalStudents([record, ...items]);
     return record;
+  },
+
+  async update(id: UUID, input: UpdateStudentInput): Promise<Student | null> {
+    if (!APP_CONFIG.useMockData) {
+      return apiClient.patch<Student>(`/students/${id}`, input);
+    }
+    const items = loadLocalStudents();
+    let updated: Student | null = null;
+    const next = items.map((s) => {
+      if (s.id !== id) return s;
+      updated = {
+        ...s,
+        ...input,
+        careerPreferences: input.careerPreferences
+          ? {
+              ...s.careerPreferences,
+              ...input.careerPreferences,
+            }
+          : s.careerPreferences,
+        updatedAt: new Date().toISOString(),
+      };
+      return updated;
+    });
+    saveLocalStudents(next);
+    return updated;
   },
 
   async updateVerification(
@@ -89,16 +140,21 @@ export const studentApi = {
         verificationStatus,
       });
     }
-    localStudents = localStudents.map((s) =>
+    const items = loadLocalStudents();
+    const next: Student[] = items.map((s) =>
       s.id === id
         ? {
             ...s,
             verificationStatus,
-            status: verificationStatus === "VERIFIED" ? "ACTIVE" : "PENDING",
+            status:
+              verificationStatus === "VERIFIED"
+                ? ("ACTIVE" as const)
+                : ("PENDING" as const),
             updatedAt: new Date().toISOString(),
           }
         : s,
     );
-    return localStudents.find((s) => s.id === id) ?? null;
+    saveLocalStudents(next);
+    return next.find((s) => s.id === id) ?? null;
   },
 };
