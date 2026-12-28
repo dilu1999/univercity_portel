@@ -1,9 +1,9 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { ListQueryParams } from "@/src/shared/types";
+import type { ListQueryParams, UUID } from "@/src/shared/types";
 import { vacancyApi } from "../services/vacancy-api";
-import type { CreateVacancyInput } from "../types/vacancy.types";
+import type { CreateVacancyInput, VacancyStatus } from "../types/vacancy.types";
 
 export const vacancyKeys = {
   all: ["vacancies"] as const,
@@ -22,6 +22,27 @@ export function useCreateVacancy() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: CreateVacancyInput) => vacancyApi.create(input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: vacancyKeys.all });
+    },
+  });
+}
+
+export function useUpdateVacancyStatus() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      status,
+      approvedBy,
+      rejectionReason,
+    }: {
+      id: UUID;
+      status: VacancyStatus;
+      approvedBy?: string;
+      rejectionReason?: string;
+    }) =>
+      vacancyApi.updateStatus(id, status, { approvedBy, rejectionReason }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: vacancyKeys.all });
     },

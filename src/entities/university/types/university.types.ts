@@ -1,31 +1,62 @@
-import type { BaseEntity, UUID } from "@/src/shared/types";
+export type UniversityStatus =
+  | "active"
+  | "pending"
+  | "suspended"
+  | "rejected";
 
-export type UniversityVerificationStatus =
-  | "VERIFIED"
-  | "PENDING_VERIFICATION"
-  | "REJECTED";
-export type UniversityStatus = "ACTIVE" | "PENDING" | "SUSPENDED" | "INACTIVE";
+export type VerificationStatus = "verified" | "pending" | "rejected";
 
-export interface University extends BaseEntity {
+export type SubscriptionStatus =
+  | "active"
+  | "expired"
+  | "pending"
+  | "cancelled";
+
+export interface University {
+  id: string;
+  universityId: string;
   name: string;
-  code: string;
-  registrationNumber: string;
-  country: string;
-  city: string;
+  shortName: string;
+  email: string;
+  phone: string;
   website: string;
-  contactEmail: string;
-  verificationStatus: UniversityVerificationStatus;
-  subscriptionId: UUID | null;
-  activeStudentCount: number;
+  address: string;
+  city: string;
+  country: string;
+  establishedYear: number | null;
   status: UniversityStatus;
+  verificationStatus: VerificationStatus;
+  subscriptionStatus: SubscriptionStatus;
+  studentCount: number;
+  createdAt: string;
+  updatedAt: string;
+  description: string;
 }
 
 export interface CreateUniversityInput {
   name: string;
-  code: string;
-  registrationNumber: string;
-  country: string;
-  city: string;
+  shortName: string;
+  email: string;
+  phone: string;
   website: string;
-  contactEmail: string;
+  address: string;
+  city: string;
+  country: string;
+  establishedYear: number | null;
+  description: string;
+}
+
+export type UpdateUniversityInput = Partial<CreateUniversityInput>;
+
+export interface UniversityFilters {
+  search: string;
+  status: "all" | UniversityStatus;
+  verification: "all" | VerificationStatus;
+}
+
+export interface UniversityStats {
+  total: number;
+  active: number;
+  pending: number;
+  suspended: number;
 }

@@ -1,7 +1,13 @@
 import type { BaseEntity } from "@/src/shared/types";
 
 export type EmploymentType = "INTERNSHIP" | "FULL_TIME" | "PART_TIME" | "CONTRACT";
-export type VacancyStatus = "OPEN" | "DRAFT" | "PAUSED" | "CLOSED";
+export type VacancyStatus =
+  | "PENDING_APPROVAL"
+  | "OPEN"
+  | "REJECTED"
+  | "DRAFT"
+  | "PAUSED"
+  | "CLOSED";
 
 export interface Vacancy extends BaseEntity {
   title: string;
@@ -13,6 +19,9 @@ export interface Vacancy extends BaseEntity {
   minGpa: number;
   deadline: string;
   applicantCount: number;
+  approvedAt?: string | null;
+  approvedBy?: string | null;
+  rejectionReason?: string | null;
   status: VacancyStatus;
 }
 

@@ -15,6 +15,7 @@ const STATUS_VARIANT_MAP: Record<string, BadgeProps["variant"]> = {
   READY: "success",
 
   PENDING: "warning",
+  PENDING_APPROVAL: "warning",
   IN_REVIEW: "warning",
   UNDER_REVIEW: "warning",
   PENDING_VERIFICATION: "warning",

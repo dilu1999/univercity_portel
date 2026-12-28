@@ -62,7 +62,9 @@ export function VacancyTable() {
       filterValue={status}
       onFilterChange={setStatus}
       filterOptions={[
-        { label: "Open", value: "OPEN" },
+        { label: "Pending Approval", value: "PENDING_APPROVAL" },
+        { label: "Open (Approved)", value: "OPEN" },
+        { label: "Rejected", value: "REJECTED" },
         { label: "Draft", value: "DRAFT" },
         { label: "Closed", value: "CLOSED" },
       ]}

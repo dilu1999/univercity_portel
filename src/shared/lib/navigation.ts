@@ -51,6 +51,7 @@ export const PORTAL_NAVIGATION: Record<PortalType, PortalNavConfig> = {
     items: [
       { label: "Dashboard", href: "/admin", icon: "layout-dashboard" },
       { label: "Universities", href: "/admin/universities", icon: "building-2" },
+      { label: "Job Approvals", href: "/admin/vacancies", icon: "clipboard-list" },
       { label: "Users & Roles", href: "/admin/users", icon: "users" },
       { label: "Subscription Plans", href: "/admin/plans", icon: "credit-card" },
       { label: "Payments", href: "/admin/payments", icon: "receipt" },
@@ -85,6 +86,7 @@ export const PORTAL_NAVIGATION: Record<PortalType, PortalNavConfig> = {
     basePath: "/student",
     items: [
       { label: "Dashboard", href: "/student", icon: "layout-dashboard" },
+      { label: "Browse Jobs", href: "/student/jobs", icon: "briefcase" },
       { label: "My Profile", href: "/student/profile", icon: "user" },
       { label: "Academic Info", href: "/student/academics", icon: "graduation-cap" },
       { label: "Skills", href: "/student/skills", icon: "sparkles" },
@@ -104,6 +106,7 @@ export const PORTAL_NAVIGATION: Record<PortalType, PortalNavConfig> = {
     items: [
       { label: "Dashboard", href: "/company", icon: "layout-dashboard" },
       { label: "Vacancies", href: "/company/vacancies", icon: "clipboard-list" },
+      { label: "Applicants", href: "/company/applicants", icon: "user-check" },
       { label: "Candidate Search", href: "/company/candidates", icon: "search" },
       { label: "Candidate Profiles", href: "/company/profiles", icon: "user" },
       { label: "Shortlists", href: "/company/shortlists", icon: "star" },
