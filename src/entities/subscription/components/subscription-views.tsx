@@ -77,9 +77,9 @@ export function SubscriptionPlanGrid() {
           <button
             type="button"
             onClick={() => setBilling("MONTHLY")}
-            className={`rounded px-3 py-1 font-medium transition-colors ${
+            className={`rounded px-3 py-1.5 font-medium transition-colors ${
               billing === "MONTHLY"
-                ? "bg-card text-foreground shadow-xs"
+                ? "bg-primary text-primary-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -88,14 +88,20 @@ export function SubscriptionPlanGrid() {
           <button
             type="button"
             onClick={() => setBilling("ANNUAL")}
-            className={`rounded px-3 py-1 font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-medium transition-colors ${
               billing === "ANNUAL"
-                ? "bg-card text-foreground shadow-xs"
+                ? "bg-primary text-primary-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            Annual{" "}
-            <span className="ml-1 text-[10px] font-semibold text-emerald-700">
+            <span>Annual</span>
+            <span
+              className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                billing === "ANNUAL"
+                  ? "bg-white/20 text-white"
+                  : "bg-emerald-50 text-emerald-700"
+              }`}
+            >
               Save 20%
             </span>
           </button>
