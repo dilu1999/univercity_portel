@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Plus, XCircle } from "lucide-react";
+import { CheckCircle2, Plus, Trash2, XCircle } from "lucide-react";
 import { Controller, useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -24,13 +24,28 @@ import {
   useUpdateVacancyStatus,
   useVacancies,
   vacancySchema,
+  type ScreeningQuestion,
   type Vacancy,
   type VacancyFormValues,
 } from "@/src/entities/vacancy";
 
+const DEFAULT_SCREENING_QUESTIONS: ScreeningQuestion[] = [
+  {
+    id: "sq-rtw",
+    question: "Are you legally authorized to work in the role's country (USA / New Zealand)?",
+    type: "YES_NO",
+    required: true,
+  },
+];
+
 export function CompanyVacancyPanel() {
   const [open, setOpen] = useState(false);
   const [skillsInput, setSkillsInput] = useState("TypeScript, React, SQL");
+  const [questions, setQuestions] = useState<ScreeningQuestion[]>(
+    DEFAULT_SCREENING_QUESTIONS,
+  );
+  const [newQuestionText, setNewQuestionText] = useState("");
+  const [newQuestionType, setNewQuestionType] = useState<"YES_NO" | "TEXT">("YES_NO");
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
@@ -65,12 +80,15 @@ export function CompanyVacancyPanel() {
     const created = await createVacancy.mutateAsync({
       ...values,
       requiredSkills: requiredSkills.length ? requiredSkills : ["Communication"],
+      screeningQuestions: questions,
     });
     setSubmittedNotice(
       `"${created.title}" posted and sent for Admin approval. It will appear to students once approved.`,
     );
     reset();
     setSkillsInput("TypeScript, React, SQL");
+    setQuestions(DEFAULT_SCREENING_QUESTIONS);
+    setNewQuestionText("");
     setOpen(false);
   };
 
@@ -84,6 +102,13 @@ export function CompanyVacancyPanel() {
           <p className="text-xs text-muted-foreground">
             {v.companyName} • {v.location}
           </p>
+          {(v.screeningQuestions?.length ?? 0) > 0 ? (
+            <div className="mt-1 flex flex-wrap gap-1">
+              <span className="rounded border border-primary/20 bg-primary/5 px-1.5 py-0.5 text-[10px] text-primary">
+                {v.screeningQuestions?.length} screening Qs
+              </span>
+            </div>
+          ) : null}
           {v.status === "REJECTED" && v.rejectionReason ? (
             <p className="mt-0.5 text-[11px] text-rose-600">
               Reason: {v.rejectionReason}
@@ -265,6 +290,81 @@ export function CompanyVacancyPanel() {
               )}
             />
           </FormField>
+
+          {/* Custom Screening Questions */}
+          <div className="sm:col-span-2 space-y-2.5 rounded-md border border-border bg-muted/20 p-3">
+            <p className="text-xs font-medium text-foreground">
+              Role-Specific Screening Questions
+            </p>
+            <p className="text-[11px] text-muted-foreground">
+              Add custom questions candidates answer when applying (e.g., right-to-work, shift availability, or lawful background declaration).
+            </p>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Input
+                value={newQuestionText}
+                onChange={(e) => setNewQuestionText(e.target.value)}
+                placeholder="e.g. Do you require visa sponsorship to work in the USA / NZ?"
+                className="flex-1 bg-card text-xs"
+              />
+              <Select
+                value={newQuestionType}
+                onChange={(e) =>
+                  setNewQuestionType(e.target.value as "YES_NO" | "TEXT")
+                }
+                className="w-28 bg-card text-xs"
+              >
+                <option value="YES_NO">Yes / No</option>
+                <option value="TEXT">Short Text</option>
+              </Select>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  if (!newQuestionText.trim()) return;
+                  setQuestions((prev) => [
+                    ...prev,
+                    {
+                      id: `sq-${Date.now()}`,
+                      question: newQuestionText.trim(),
+                      type: newQuestionType,
+                      required: true,
+                    },
+                  ]);
+                  setNewQuestionText("");
+                }}
+              >
+                Add
+              </Button>
+            </div>
+            {questions.length > 0 ? (
+              <div className="space-y-1.5">
+                {questions.map((q) => (
+                  <div
+                    key={q.id}
+                    className="flex items-center justify-between gap-2 rounded border border-border bg-card px-2.5 py-1.5 text-xs"
+                  >
+                    <span className="text-foreground">
+                      {q.question}{" "}
+                      <span className="text-[10px] text-muted-foreground">
+                        ({q.type === "YES_NO" ? "Yes/No" : "Text"})
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setQuestions((prev) => prev.filter((item) => item.id !== q.id))
+                      }
+                      className="text-muted-foreground hover:text-rose-600"
+                      aria-label="Remove question"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
 
           <div className="sm:col-span-2 flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" size="sm" onClick={() => setOpen(false)}>

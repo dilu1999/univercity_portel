@@ -13,6 +13,8 @@ export interface Interview extends TenantScopedEntity {
   interviewerName: string;
   result: InterviewResult;
   feedback: string | null;
+  minutes?: string | null;
+  documents?: string[];
   status: InterviewStatus;
 }
 

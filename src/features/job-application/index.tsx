@@ -218,6 +218,34 @@ export function StudentJobsBoard({
         }
       >
         <div className="space-y-3 text-[12px]">
+          {(applyTarget?.screeningQuestions?.length ?? 0) > 0 ? (
+            <div className="space-y-2.5 rounded-md border border-border bg-card p-3">
+              <p className="font-medium text-foreground">
+                Role Screening Questions
+              </p>
+              {applyTarget?.screeningQuestions?.map((q) => (
+                <div key={q.id} className="space-y-1">
+                  <p className="text-foreground">
+                    {q.question}
+                    {q.required ? <span className="text-destructive"> *</span> : null}
+                  </p>
+                  {q.type === "YES_NO" ? (
+                    <div className="flex gap-4 text-xs text-muted-foreground">
+                      <label className="inline-flex items-center gap-1.5">
+                        <input type="radio" name={q.id} value="yes" /> Yes
+                      </label>
+                      <label className="inline-flex items-center gap-1.5">
+                        <input type="radio" name={q.id} value="no" /> No
+                      </label>
+                    </div>
+                  ) : (
+                    <Input placeholder="Type your answer..." className="h-8 text-xs" />
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : null}
+
           <div className="rounded-md border border-border bg-muted/30 p-3 text-muted-foreground">
             <div className="mb-1 flex items-center gap-1.5 font-medium text-foreground">
               <ShieldCheck className="h-4 w-4 text-primary" />

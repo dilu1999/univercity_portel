@@ -9,6 +9,13 @@ export type VacancyStatus =
   | "PAUSED"
   | "CLOSED";
 
+export interface ScreeningQuestion {
+  id: string;
+  question: string;
+  type: "YES_NO" | "TEXT";
+  required: boolean;
+}
+
 export interface Vacancy extends BaseEntity {
   title: string;
   companyName: string;
@@ -16,6 +23,7 @@ export interface Vacancy extends BaseEntity {
   employmentType: EmploymentType;
   description: string;
   requiredSkills: string[];
+  screeningQuestions?: ScreeningQuestion[];
   minGpa: number;
   deadline: string;
   applicantCount: number;
@@ -32,6 +40,7 @@ export interface CreateVacancyInput {
   employmentType: EmploymentType;
   description: string;
   requiredSkills: string[];
+  screeningQuestions?: ScreeningQuestion[];
   minGpa: number;
   deadline: string;
 }

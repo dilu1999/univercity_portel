@@ -109,6 +109,7 @@ export const PORTAL_NAVIGATION: Record<PortalType, PortalNavConfig> = {
       { label: "Shortlists", href: "/company/shortlists", icon: "star" },
       { label: "Pipeline", href: "/company/pipeline", icon: "git-branch" },
       { label: "Interviews", href: "/company/interviews", icon: "calendar" },
+      { label: "Onboarding", href: "/company/onboarding", icon: "shield-check" },
       { label: "Supervisors", href: "/company/supervisors", icon: "user-check" },
       { label: "Reports", href: "/company/reports", icon: "bar-chart-3" },
     ],

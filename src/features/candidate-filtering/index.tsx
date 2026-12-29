@@ -10,6 +10,9 @@ import { useHrWorkflow } from "@/src/features/hr-workflow";
 export function CandidateFilteringPanel() {
   const [skill, setSkill] = useState("");
   const [minGpa, setMinGpa] = useState("0");
+  const [location, setLocation] = useState("");
+  const [gradYear, setGradYear] = useState("");
+  const [empType, setEmpType] = useState("");
 
   const { data } = useStudents({
     skill: skill || undefined,
@@ -19,12 +22,39 @@ export function CandidateFilteringPanel() {
 
   const { selectedProfileIds, toggleProfileSelection } = useHrWorkflow();
 
+  const filtered = (data?.items ?? []).filter((s) => {
+    const matchLoc =
+      !location ||
+      s.careerPreferences.locations.some((loc) =>
+        loc.toLowerCase().includes(location.toLowerCase()),
+      );
+    const matchYear = !gradYear || String(s.graduationYear) === gradYear;
+    const matchType =
+      !empType ||
+      s.careerPreferences.employmentTypes.includes(
+        empType as "INTERNSHIP" | "FULL_TIME" | "PART_TIME" | "CONTRACT",
+      );
+    return matchLoc && matchYear && matchType;
+  });
+
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="grid flex-1 gap-3 sm:grid-cols-2">
+      <div className="space-y-3 rounded-lg border border-border bg-card p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-medium text-muted-foreground">
+            Filter verified candidates by skill, GPA, country/location, graduation year, and job type.
+          </p>
+          <Link href="/company/profiles">
+            <Button variant="outline" size="xs">
+              Candidate Profiles ({selectedProfileIds.length})
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
+        </div>
+
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
           <Input
-            placeholder="Filter by skill (e.g. TypeScript, Python)..."
+            placeholder="Skill (e.g. TypeScript)..."
             value={skill}
             onChange={(e) => setSkill(e.target.value)}
           />
@@ -34,17 +64,27 @@ export function CandidateFilteringPanel() {
             <option value="3.5">GPA 3.5+</option>
             <option value="3.7">GPA 3.7+</option>
           </Select>
+          <Select value={location} onChange={(e) => setLocation(e.target.value)}>
+            <option value="">All Countries / Locations</option>
+            <option value="USA">USA</option>
+            <option value="NZ">New Zealand</option>
+            <option value="Remote">Remote</option>
+          </Select>
+          <Select value={gradYear} onChange={(e) => setGradYear(e.target.value)}>
+            <option value="">Any Grad Year</option>
+            <option value="2027">Class of 2027</option>
+            <option value="2028">Class of 2028</option>
+          </Select>
+          <Select value={empType} onChange={(e) => setEmpType(e.target.value)}>
+            <option value="">Any Job Type</option>
+            <option value="INTERNSHIP">Internship</option>
+            <option value="FULL_TIME">Full Time</option>
+          </Select>
         </div>
-        <Link href="/company/profiles">
-          <Button variant="outline" size="sm">
-            Candidate Profiles ({selectedProfileIds.length})
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Button>
-        </Link>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {(data?.items ?? []).map((student) => {
+        {filtered.map((student) => {
           const isSelected = selectedProfileIds.includes(student.id);
           return (
             <div key={student.id} className="space-y-2">
