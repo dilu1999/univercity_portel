@@ -23,7 +23,7 @@ const emptyForm: CreateUniversityInput = {
   website: "",
   address: "",
   city: "",
-  country: "Sri Lanka",
+  country: "USA",
   establishedYear: null,
   description: "",
 };

@@ -17,6 +17,7 @@ export const ROLE_LABELS: Record<UserRole, string> = {
   STUDENT: "Student",
   COMPANY_ADMIN: "Company Admin",
   COMPANY_HR: "Company HR",
+  SUPERVISOR: "Supervisor",
 };
 
 export const ROLE_PORTAL_MAP: Record<UserRole, PortalType> = {
@@ -28,6 +29,7 @@ export const ROLE_PORTAL_MAP: Record<UserRole, PortalType> = {
   STUDENT: "student",
   COMPANY_ADMIN: "company",
   COMPANY_HR: "company",
+  SUPERVISOR: "supervisor",
 };
 
 export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
@@ -131,5 +133,11 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
     "interviews:write",
     "notifications:read",
     "reports:read",
+  ],
+  SUPERVISOR: [
+    "students:read",
+    "recruitment:read",
+    "interviews:read",
+    "notifications:read",
   ],
 };

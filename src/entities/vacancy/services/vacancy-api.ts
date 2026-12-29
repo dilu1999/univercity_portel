@@ -9,7 +9,7 @@ import type {
   VacancyStatus,
 } from "../types/vacancy.types";
 
-const VACANCIES_STORAGE_KEY = "utc_mock_vacancies_v1";
+const VACANCIES_STORAGE_KEY = "utc_mock_vacancies_v2";
 
 function loadLocalVacancies(): Vacancy[] {
   if (typeof window === "undefined") return [...mockVacancies];

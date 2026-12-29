@@ -8,10 +8,10 @@ import { UNI_1 } from "@/src/mocks";
 import type { UserRole } from "@/src/shared/types";
 
 const DEMO_ACCOUNTS: { label: string; email: string; role: UserRole; universityId: string | null }[] = [
-  { label: "Amara Perera", email: "amara.perera@utc.example.edu", role: "PLATFORM_ADMIN", universityId: null },
-  { label: "Dr. Nalin Fernando", email: "n.fernando@cit.example.edu", role: "UNIVERSITY_ADMIN", universityId: UNI_1 },
-  { label: "Kavindu Bandara", email: "kavindu.b@student.example.edu", role: "STUDENT", universityId: UNI_1 },
-  { label: "Rohan Silva", email: "rohan.hr@cloudaxis.example.com", role: "COMPANY_HR", universityId: null },
+  { label: "Claire Bennett", email: "claire.bennett@utc.example.edu", role: "PLATFORM_ADMIN", universityId: null },
+  { label: "Dr. James Mitchell", email: "j.mitchell@uc.example.edu", role: "UNIVERSITY_ADMIN", universityId: UNI_1 },
+  { label: "Liam Carter", email: "liam.carter@uc.example.edu", role: "STUDENT", universityId: UNI_1 },
+  { label: "Daniel Foster", email: "daniel.hr@cloudaxis.example.com", role: "COMPANY_HR", universityId: null },
 ];
 
 export function RoleLoginPanel() {

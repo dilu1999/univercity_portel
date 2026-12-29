@@ -31,8 +31,8 @@ interface AppState {
 
 const DEFAULT_DEMO_USER: SessionUser = {
   id: "usr-00000001-0000-4000-8000-000000000001",
-  fullName: "Amara Perera",
-  email: "amara.perera@utc.edu",
+  fullName: "Claire Bennett",
+  email: "claire.bennett@utc.example.edu",
   role: "PLATFORM_ADMIN",
   universityId: "uni-00000001-0000-4000-8000-000000000001",
   accessToken: null,

@@ -6,7 +6,7 @@ import { generateMockId, paginate } from "@/src/shared/utils";
 import { vacancyApi } from "@/src/entities/vacancy/services/vacancy-api";
 import type { Recruitment, RecruitmentStage } from "../types/recruitment.types";
 
-const RECRUITMENT_STORAGE_KEY = "utc_mock_recruitments_v1";
+const RECRUITMENT_STORAGE_KEY = "utc_mock_recruitments_v2";
 
 function loadLocalRecruitments(): Recruitment[] {
   if (typeof window === "undefined") return [...mockRecruitments];

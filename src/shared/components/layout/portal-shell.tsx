@@ -86,6 +86,7 @@ const PORTAL_SWITCH_LINKS: { portal: PortalType; label: string; href: string }[]
   { portal: "university", label: "University", href: "/university" },
   { portal: "student", label: "Student", href: "/student" },
   { portal: "company", label: "Company HR", href: "/company" },
+  { portal: "supervisor", label: "Supervisor", href: "/supervisor" },
 ];
 
 export function PortalShell({

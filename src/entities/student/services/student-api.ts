@@ -10,7 +10,7 @@ import type {
   UpdateStudentInput,
 } from "../types/student.types";
 
-const STUDENTS_STORAGE_KEY = "utc_mock_students_v1";
+const STUDENTS_STORAGE_KEY = "utc_mock_students_v2";
 
 function loadLocalStudents(): Student[] {
   if (typeof window === "undefined") return [...mockStudents];

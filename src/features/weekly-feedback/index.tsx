@@ -44,16 +44,16 @@ export interface WeeklyFeedback {
   createdAt: string;
 }
 
-const STORAGE_KEY = "utc_weekly_feedback_v1";
+const STORAGE_KEY = "utc_weekly_feedback_v2";
 
 const INITIAL_FEEDBACK: WeeklyFeedback[] = [
   {
     id: "wf-001",
     studentId: "stu-00000001-0000-4000-8000-000000000001",
-    studentName: "Kavindu Bandara",
-    studentNumber: "CIT-2023-0412",
+    studentName: "Liam Carter",
+    studentNumber: "UC-2023-0412",
     weekLabel: "Week 12 · Dec 2026",
-    reviewerName: "Dr. Nalin Fernando",
+    reviewerName: "Dr. James Mitchell",
     reviewerRole: "Faculty Advisor",
     rating: 5,
     summary:
@@ -65,10 +65,10 @@ const INITIAL_FEEDBACK: WeeklyFeedback[] = [
   {
     id: "wf-002",
     studentId: "stu-00000002-0000-4000-8000-000000000002",
-    studentName: "Tharushi De Silva",
-    studentNumber: "CIT-2023-0529",
+    studentName: "Maya Patel",
+    studentNumber: "UOA-2023-0529",
     weekLabel: "Week 12 · Dec 2026",
-    reviewerName: "Sanduni Jayawardena",
+    reviewerName: "Hannah Brooks",
     reviewerRole: "Career Coordinator",
     rating: 5,
     summary:
@@ -80,10 +80,10 @@ const INITIAL_FEEDBACK: WeeklyFeedback[] = [
   {
     id: "wf-003",
     studentId: "stu-00000003-0000-4000-8000-000000000003",
-    studentName: "Dineth Wickramasinghe",
-    studentNumber: "CIT-2024-0118",
+    studentName: "Noah Kim",
+    studentNumber: "UW-2024-0118",
     weekLabel: "Week 11 · Dec 2026",
-    reviewerName: "Dr. Nalin Fernando",
+    reviewerName: "Dr. James Mitchell",
     reviewerRole: "Faculty Advisor",
     rating: 4,
     summary:
@@ -286,7 +286,7 @@ export function WeeklyFeedbackPanel({
     studentId ?? "stu-00000001-0000-4000-8000-000000000001",
   );
   const [weekLabel, setWeekLabel] = useState("Week 13 · Dec 2026");
-  const [reviewerName, setReviewerName] = useState("Dr. Nalin Fernando");
+  const [reviewerName, setReviewerName] = useState("Dr. James Mitchell");
   const [rating, setRating] = useState("5");
   const [summary, setSummary] = useState("");
   const [strengths, setStrengths] = useState("");

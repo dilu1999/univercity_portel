@@ -28,7 +28,7 @@ export function InterviewSchedulingPanel() {
       vacancyTitle: "",
       interviewType: "VIDEO",
       scheduledAt: "2027-01-05T10:00",
-      interviewerName: "Rohan Silva",
+      interviewerName: "Daniel Foster",
     },
   });
 

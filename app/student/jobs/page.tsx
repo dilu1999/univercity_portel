@@ -14,7 +14,7 @@ export default function StudentJobsPage() {
       />
       <StudentJobsBoard
         studentId={DEMO_STUDENT_ID}
-        studentName="Kavindu Bandara"
+        studentName="Liam Carter"
       />
     </div>
   );

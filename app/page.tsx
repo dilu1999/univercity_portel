@@ -37,9 +37,17 @@ const PORTALS = [
     title: "Company HR Portal",
     href: "/company",
     description:
-      "Publish vacancies, search consent-verified candidates, shortlist talent, manage pipeline, and schedule interviews.",
+      "Publish vacancies, search consent-verified candidates, manage pipeline, schedule interviews, and assign supervisors.",
     icon: Briefcase,
-    badge: "8 Modules",
+    badge: "10 Modules",
+  },
+  {
+    title: "Supervisor Portal",
+    href: "/supervisor",
+    description:
+      "View candidates assigned by Company HR, inspect full profiles, and submit weekly feedback.",
+    icon: ShieldCheck,
+    badge: "2 Modules",
   },
 ];
 

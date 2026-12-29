@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, Plus, XCircle } from "lucide-react";
-import { useForm, type Resolver } from "react-hook-form";
+import { Controller, useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Badge,
@@ -11,6 +11,7 @@ import {
   FormField,
   Input,
   Modal,
+  RichTextEditor,
   Select,
   StatusBadge,
   Textarea,
@@ -38,6 +39,7 @@ export function CompanyVacancyPanel() {
   const createVacancy = useCreateVacancy();
 
   const {
+    control,
     register,
     handleSubmit,
     reset,
@@ -47,7 +49,7 @@ export function CompanyVacancyPanel() {
     defaultValues: {
       title: "",
       companyName: "CloudAxis Technologies",
-      location: "Colombo (Hybrid)",
+      location: "Seattle, USA (Hybrid)",
       employmentType: "INTERNSHIP",
       description: "",
       minGpa: 3.0,
@@ -250,10 +252,17 @@ export function CompanyVacancyPanel() {
             error={errors.description?.message}
             className="sm:col-span-2"
           >
-            <Textarea
-              id="job-description"
-              placeholder="Describe responsibilities, learning outcomes, and compensation details..."
-              {...register("description")}
+            <Controller
+              name="description"
+              control={control}
+              render={({ field }) => (
+                <RichTextEditor
+                  id="job-description"
+                  value={field.value ?? ""}
+                  onChange={field.onChange}
+                  placeholder="Describe responsibilities, learning outcomes, and compensation details..."
+                />
+              )}
             />
           </FormField>
 

@@ -1,7 +1,7 @@
 export type UUID = string;
 export type ISODateString = string;
 
-export type PortalType = "admin" | "university" | "student" | "company";
+export type PortalType = "admin" | "university" | "student" | "company" | "supervisor";
 
 export type UserRole =
   | "PLATFORM_ADMIN"
@@ -11,7 +11,8 @@ export type UserRole =
   | "FACULTY_ADVISOR"
   | "STUDENT"
   | "COMPANY_ADMIN"
-  | "COMPANY_HR";
+  | "COMPANY_HR"
+  | "SUPERVISOR";
 
 export type Permission =
   | "users:read"

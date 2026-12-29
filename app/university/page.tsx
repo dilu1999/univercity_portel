@@ -11,7 +11,7 @@ export default function UniversityDashboardPage() {
     <div className="space-y-6">
       <PageHeader
         title="University Dashboard"
-        description="Colombo Institute of Technology — Academic structure, students, and placements."
+        description="University of Auckland — Academic structure, students, and placements."
       />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard title="Active Students" value="4,280" trend="+6.4%" icon={<Users className="h-4 w-4" />} />
